@@ -1,0 +1,419 @@
+export interface PhoneContact {
+  label: string;
+  display: string;
+  href: string;
+  whatsappHref: string;
+}
+
+export interface ProgramItem {
+  id: string;
+  title: string;
+  category: "Preschool" | "Academy Enrichment" | "Tuition" | "Teacher Training";
+  badge: string;
+  ageOrLevel: string;
+  description: string;
+  highlights: string[];
+  accent: "yellow" | "sky" | "mint" | "orange" | "pink";
+  imageSrc: string;
+  imageAlt: string;
+}
+
+export interface FacilityItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  observedFeatures: string[];
+  accent: "yellow" | "sky" | "mint" | "orange" | "pink";
+  imageSrc?: string;
+  imageAlt?: string;
+  videoSrc?: string;
+}
+
+export const SCHOOL_INFO = {
+  name: "Mount IQ International Pre-School",
+  shortName: "Mount IQ",
+  tagline: "Learn · Play · Grow",
+  methodology: "Montessori Method of Education",
+  sisterAcademy: "Annamalai Academy Classes",
+  locationShort: "Selaiyur, Chennai",
+  address: {
+    line1: "No: 69, Eashwari Nagar Extn,",
+    line2: "Selaiyur, Chennai - 600 073,",
+    stateCountry: "Tamil Nadu, India",
+    full: "No: 69, Eashwari Nagar Extn, Selaiyur, Chennai - 600 073, Tamil Nadu, India",
+  },
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=No+69+Eashwari+Nagar+Extn+Selaiyur+Chennai+600073",
+  mapsEmbedQuery:
+    "No+69+Eashwari+Nagar+Extn,+Selaiyur,+Chennai+600073",
+  phones: [
+    {
+      label: "Admissions Desk 1",
+      display: "+91 97909 09715",
+      href: "tel:+919790909715",
+      whatsappHref:
+        "https://wa.me/919790909715?text=Hello%20Mount%20IQ%20International%20Pre-School%2C%20I%20would%20like%20to%20enquire%20about%20admissions.",
+    },
+    {
+      label: "Admissions Desk 2",
+      display: "+91 98849 22105",
+      href: "tel:+919884922105",
+      whatsappHref:
+        "https://wa.me/919884922105?text=Hello%20Mount%20IQ%20International%20Pre-School%2C%20I%20would%20like%20to%20enquire%20about%20admissions.",
+    },
+  ] satisfies PhoneContact[],
+  email: process.env.NEXT_PUBLIC_SCHOOL_EMAIL || null,
+  announcement:
+    "Admissions Open · Montessori Pre-School & Annamalai Academy Classes in Selaiyur, Chennai · Call +91 97909 09715",
+} as const;
+
+export const TRUST_HIGHLIGHTS = [
+  {
+    title: "Montessori Method of Education",
+    detail: "Hands-on sensory & concept-based early learning",
+    accent: "yellow" as const,
+  },
+  {
+    title: "CCTV-Monitored Campus",
+    detail: "Visible classroom supervision for parent peace of mind",
+    accent: "sky" as const,
+  },
+  {
+    title: "Learn · Play · Grow",
+    detail: "Joyful theme days, cultural values & creative expression",
+    accent: "mint" as const,
+  },
+  {
+    title: "Annamalai Academy Enrichment",
+    detail: "Abacus, Phonics, Dance, Music, Yoga & Karate on campus",
+    accent: "pink" as const,
+  },
+];
+
+export const PHILOSOPHY_PILLARS = [
+  {
+    title: "Hands-On Montessori Discovery",
+    description:
+      "Children explore shapes, colours, counting beads, and tactile everyday objects at child-sized tables to build real conceptual clarity.",
+    accent: "yellow" as const,
+  },
+  {
+    title: "Thematic Colour & Concept Days",
+    description:
+      "Dedicated celebrations like Shapes Day, Yellow Day, and Green Day connect vocabulary, nutrition, art, and joyful peer interaction.",
+    accent: "mint" as const,
+  },
+  {
+    title: "Cultural Roots & Confidence",
+    description:
+      "Festivals and national days — including Onam, Janmashtami, Independence Day, and Gandhi Jayanthi — nurture respect, teamwork, and stage confidence.",
+    accent: "orange" as const,
+  },
+  {
+    title: "Holistic Skill & Talent Pathways",
+    description:
+      "Alongside foundational preschool learning, Annamalai Academy Classes cultivate music, dance, yoga, chess, abacus, languages, and karate.",
+    accent: "sky" as const,
+  },
+];
+
+export const WHY_CHOOSE_US = [
+  {
+    title: "Personalised Teacher Care",
+    description:
+      "Warm, attentive educators guide children side-by-side through tactile activities, crafts, and celebrations.",
+    accent: "pink" as const,
+  },
+  {
+    title: "Safe & Bright Learning Rooms",
+    description:
+      "CCTV-equipped classrooms with child-height furniture, wall-mounted learning charts, and colourful decals.",
+    accent: "sky" as const,
+  },
+  {
+    title: "Celebration of Every Milestone",
+    description:
+      "Annual celebrations recognize children with certificates, medals, and prizes that build lasting self-belief.",
+    accent: "yellow" as const,
+  },
+  {
+    title: "All-in-One Selaiyur Campus",
+    description:
+      "Montessori Pre-School, LKG–12th tuition, extra-curricular academy, and certified teacher training in one convenient Selaiyur neighbourhood.",
+    accent: "mint" as const,
+  },
+];
+
+export const PROGRAMS: ProgramItem[] = [
+  {
+    id: "montessori-preschool",
+    title: "Mount IQ Montessori Pre-School",
+    category: "Preschool",
+    badge: "Montessori Method",
+    ageOrLevel: "Early Years · Batch placement during campus counselling",
+    description:
+      "Our core early-childhood Montessori programme blends tactile learning materials, phonics readiness, Tamil & English familiarity, number & shape discovery, and joyful theme celebrations.",
+    highlights: [
+      "Montessori Method of Education",
+      "Hands-on shape, colour & counting exploration",
+      "Phonics, reading & writing readiness",
+      "Cultural celebrations & creative craft days",
+    ],
+    accent: "yellow",
+    imageSrc: "/media/WhatsApp Image 2026-12-04 at 11.02.50 AM.jpeg",
+    imageAlt:
+      "Teacher guiding two uniformed Mount IQ Pre-School students with abacus and shape learning objects on Shapes Day",
+  },
+  {
+    id: "academy-languages-maths",
+    title: "Annamalai Academy · Languages & Mental Maths",
+    category: "Academy Enrichment",
+    badge: "Skill Enrichment",
+    ageOrLevel: "Verified Academy Classes",
+    description:
+      "Structured skill-building classes offered at the Selaiyur campus to strengthen foundational literacy, bilingual fluency, calculation speed, and logical reasoning.",
+    highlights: [
+      "Abacus & Vedic Maths",
+      "Phonics & Handwriting",
+      "Spoken English, Tamil & English, Reading & Writing",
+      "Hindi (School, Hindi Sabha Exam, Spoken Hindi) & Chess",
+    ],
+    accent: "sky",
+    imageSrc: "/media/WhatsApp Image 2026-12-04 at 11.06.07 AM.jpeg",
+    imageAlt:
+      "Official Mount IQ International Pre-School and Annamalai Academy Classes programme flyer",
+  },
+  {
+    id: "academy-arts-wellness",
+    title: "Arts, Music, Dance, Yoga & Karate",
+    category: "Academy Enrichment",
+    badge: "Creative & Active",
+    ageOrLevel: "Co-Curricular Enrichment",
+    description:
+      "Expressive arts and physical discipline programmes that nurture rhythm, posture, focus, and stage confidence alongside academics.",
+    highlights: [
+      "Drawing, Vocal & Thevaram",
+      "Western Dance & Classical Dance",
+      "Instrumental Music (Keyboard)",
+      "Yoga & Open-Terrace Karate Training",
+    ],
+    accent: "mint",
+    imageSrc: "/media/WhatsApp Image 2026-12-04 at 11.06.08 AM.jpeg",
+    imageAlt:
+      "Students holding Drawing 1st Prize trophies, medals, and achievement certificates with teachers",
+  },
+  {
+    id: "subject-tuition",
+    title: "Subject Tuition (LKG to 12th)",
+    category: "Tuition",
+    badge: "Academic Support",
+    ageOrLevel: "LKG to 12th Standard",
+    description:
+      "School syllabus academic guidance with individual subject options available, helping young learners transition smoothly from Kindergarten into primary and higher grades.",
+    highlights: [
+      "LKG to 12th grade coverage",
+      "School syllabus alignment",
+      "Individual subject support available",
+      "Focused attention in small batches",
+    ],
+    accent: "orange",
+    imageSrc: "/media/WhatsApp Image 2026-12-04 at 11.02.52 AM (2).jpeg",
+    imageAlt:
+      "Three young learners engaged in a colourful sorting and focus activity at a classroom table",
+  },
+  {
+    id: "teacher-training",
+    title: "Teacher Training Courses",
+    category: "Teacher Training",
+    badge: "Educator Certification",
+    ageOrLevel: "Aspiring & Practicing Educators",
+    description:
+      "Career-focused educator training courses conducted under Mount IQ International Pre-School & Annamalai Academy Classes in four high-demand specialisations.",
+    highlights: [
+      "Montessori Teacher Training",
+      "Abacus Teacher Training",
+      "Vedic Maths Teacher Training",
+      "Phonics Teacher Training",
+    ],
+    accent: "pink",
+    imageSrc: "/media/WhatsApp Image 2026-12-04 at 11.06.07 AM (2).jpeg",
+    imageAlt:
+      "Teachers and students celebrating the 1st Year Annual Celebration with certificates and awards",
+  },
+];
+
+export const ACADEMY_CLASS_TAGS = [
+  "Abacus",
+  "Vedic Maths",
+  "Phonics",
+  "Spoken English",
+  "Chess",
+  "Handwriting",
+  "Hindi - School",
+  "Hindi Sabha Exam",
+  "Spoken Hindi",
+  "School Syllabus",
+  "Drawing",
+  "Vocal",
+  "Thevaram",
+  "Western Dance",
+  "Classical Dance",
+  "Instrumental",
+  "Tamil & English",
+  "Reading & Writing",
+  "Yoga",
+  "Karate",
+];
+
+export const FACILITIES: FacilityItem[] = [
+  {
+    id: "montessori-classrooms",
+    title: "CCTV-Monitored Montessori Classrooms",
+    subtitle: "Safe, cheerful indoor learning rooms",
+    description:
+      "Bright pink-and-pastel classrooms fitted with visible CCTV surveillance, wall-mounted TV display, alphabet & number charts, treehouse height chart, and nature wall decals.",
+    observedFeatures: [
+      "Visible indoor CCTV camera monitoring",
+      "Wall-mounted visual display TV",
+      "Alphabet (A–Z) & number wall charts",
+      "Treehouse growth height chart & butterfly wall art",
+    ],
+    accent: "sky",
+    imageSrc: "/media/WhatsApp Image 2026-12-04 at 11.02.51 AM.jpeg",
+    imageAlt:
+      "Classroom interior during Onam celebration showing CCTV camera, height chart, and welcoming decor",
+  },
+  {
+    id: "child-safe-furniture",
+    title: "Child-Sized Furniture & Indoor Play Rockers",
+    subtitle: "Ergonomic seating & toddler play equipment",
+    description:
+      "Low red activity tables, child-sized yellow and green chairs, and sturdy yellow ride-on rockers designed specifically for preschool posture and safe indoor play.",
+    observedFeatures: [
+      "Child-height tables and colourful chairs",
+      "Yellow indoor toddler ride-on rockers",
+      "Clean tiled flooring for floor circle activities",
+      "Rounded edges for little explorers",
+    ],
+    accent: "yellow",
+    imageSrc: "/media/WhatsApp Image 2026-12-04 at 11.02.53 AM.jpeg",
+    imageAlt:
+      "Children seated on child-sized yellow chairs beside yellow indoor ride-on rockers during Yellow Day",
+  },
+  {
+    id: "sensory-activity-corner",
+    title: "Sensory & Tactile Learning Stations",
+    subtitle: "Hands-on Montessori materials",
+    description:
+      "Dedicated setup for abacus counting, colour-cup sorting, shape-matching cutouts, and handmade craft projects that build fine motor skills and focus.",
+    observedFeatures: [
+      "Abacus & everyday geometric shape kits",
+      "Colour sorting cups & fine-motor trays",
+      "Thematic craft & chart-making stations",
+      "Small-group guided table sessions",
+    ],
+    accent: "orange",
+    imageSrc: "/media/WhatsApp Image 2026-12-04 at 11.02.52 AM (2).jpeg",
+    imageAlt:
+      "Children practicing colour and cup sorting at a red classroom table",
+  },
+  {
+    id: "music-instrumental-room",
+    title: "Instrumental & Music Practice Corner",
+    subtitle: "Keyboard & melody training",
+    description:
+      "Dedicated music practice setup with an electronic keyboard, sheet-music stand, and wooden bench for focused individual and guided instrumental sessions.",
+    observedFeatures: [
+      "Electronic keyboard & sheet stand",
+      "Quiet indoor practice setup",
+      "Guided melody & rhythm lessons",
+      "Part of Annamalai Academy music stream",
+    ],
+    accent: "pink",
+    videoSrc: "/media/WhatsApp Video 2026-12-04 at 11.06.46 AM.mp4",
+  },
+  {
+    id: "terrace-activity-space",
+    title: "Open-Air Terrace Martial Arts & Movement Space",
+    subtitle: "Spacious open terrace for active training",
+    description:
+      "Clean, walled open-air terrace floor used for group Karate training, warm-ups, coordination drills, and active physical movement.",
+    observedFeatures: [
+      "Spacious tiled open-air terrace",
+      "Protected perimeter walls",
+      "Group Karate & fitness sessions",
+      "Fresh-air morning and evening activity zone",
+    ],
+    accent: "mint",
+    videoSrc: "/media/WhatsApp Video 2026-12-04 at 11.06.47 AM.mp4",
+  },
+  {
+    id: "awards-celebration-hall",
+    title: "Celebration Backdrop & Trophy Showcase",
+    subtitle: "Stage & recognition area",
+    description:
+      "Dedicated celebration area for festival gatherings, fancy dress, cultural events, and the annual prize distribution ceremony showcasing student trophies and certificates.",
+    observedFeatures: [
+      "Annual prize & certificate distribution space",
+      "Festival & theme-day stage backdrop",
+      "Displayed student trophies and awards",
+      "Warm community gathering space for families",
+    ],
+    accent: "yellow",
+    imageSrc: "/media/WhatsApp Image 2026-12-04 at 11.06.07 AM (2).jpeg",
+    imageAlt:
+      "1st Year Annual Celebration stage with students holding trophies, medals, and certificates",
+  },
+];
+
+export const ADMISSION_STEPS = [
+  {
+    step: "01",
+    title: "Submit Enquiry",
+    description:
+      "Fill in the admission enquiry form on this page, or call / WhatsApp our Selaiyur admissions desk directly.",
+  },
+  {
+    step: "02",
+    title: "Campus Visit & Interaction",
+    description:
+      "Visit No: 69, Eashwari Nagar Extn, Selaiyur with your child to tour our Montessori classrooms and meet our teachers.",
+  },
+  {
+    step: "03",
+    title: "Program Counselling",
+    description:
+      "We help select the right Montessori Pre-School batch or Annamalai Academy enrichment classes suited to your child.",
+  },
+  {
+    step: "04",
+    title: "Enrolment & Welcome",
+    description:
+      "Complete registration documentation at the school office and welcome your little learner to Mount IQ!",
+  },
+];
+
+export const PARENT_REFLECTIONS = [
+  {
+    highlight: "Joyful Concept Learning",
+    quote:
+      "Watching children learn shapes, colours, and fruits through interactive Theme Days like Shapes Day, Yellow Day, and Green Day makes every week exciting and memorable.",
+    context: "Montessori Theme Days · Selaiyur Campus",
+    accent: "yellow" as const,
+  },
+  {
+    highlight: "Safety & Warm Teacher Care",
+    quote:
+      "CCTV-monitored classrooms, child-sized furniture, and caring educators who sit alongside little learners create a welcoming second home for young children.",
+    context: "Safe Classroom Environment",
+    accent: "sky" as const,
+  },
+  {
+    highlight: "Cultural Values & Confidence",
+    quote:
+      "From Onam pookalam and Janmashtami to Independence Day and the 1st Year Celebration awards, children build confidence, gratitude, and stage readiness early.",
+    context: "Festivals & Annual Awards",
+    accent: "pink" as const,
+  },
+];
