@@ -12,10 +12,10 @@ import {
 
 const CATEGORIES: ActivityCategory[] = [
   "All",
-  "Classroom & Sensory",
-  "Theme Days",
-  "Cultural Celebrations",
-  "Events & Awards",
+  "Classroom & Learning",
+  "Kids Activities",
+  "Celebrations & Events",
+  "Facilities",
 ];
 
 export function PhotoGallery({
@@ -113,14 +113,8 @@ export function PhotoGallery({
               <Image
                 src={item.src}
                 alt={item.alt}
-                width={900}
-                height={
-                  item.aspect === "landscape"
-                    ? 600
-                    : item.aspect === "portrait"
-                      ? 1100
-                      : 900
-                }
+                width={item.width}
+                height={item.height}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="h-auto w-full object-cover transition duration-500 group-hover:scale-[1.03]"
               />
@@ -183,9 +177,9 @@ export function PhotoGallery({
                 <Image
                   src={activeItem.src}
                   alt={activeItem.alt}
-                  width={1200}
-                  height={1200}
-                  className="max-h-[62vh] w-auto rounded-xl object-contain"
+                  width={activeItem.width}
+                  height={activeItem.height}
+                  className="max-h-[66vh] w-auto rounded-xl object-contain"
                 />
 
                 {filteredItems.length > 1 && (

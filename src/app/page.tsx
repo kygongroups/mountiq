@@ -26,7 +26,7 @@ import {
   FACILITIES,
   PARENT_REFLECTIONS,
 } from "@/data/school";
-import { GALLERY_IMAGES } from "@/data/media";
+import { AGE_CRITERIA_MEDIA } from "@/data/media";
 import {
   ACCENT_STYLES,
   SectionHeading,
@@ -38,6 +38,8 @@ import {
   FloatingShape,
   InteractiveCard,
 } from "@/components/MotionPrimitives";
+import { TimetableSection } from "@/components/TimetableSection";
+import { PhotoGallery } from "@/components/PhotoGallery";
 import { VideoGalleryGrid } from "@/components/VideoGalleryGrid";
 
 const TRUST_ICONS = [BookOpen, ShieldCheck, Smile, Palette];
@@ -45,7 +47,6 @@ const PHILOSOPHY_ICONS = [Sparkles, Palette, Award, Music];
 const WHY_ICONS = [HeartHandshake, ShieldCheck, Star, MapPin];
 
 export default function HomePage() {
-  const previewGallery = GALLERY_IMAGES.slice(0, 6);
   const previewFacilities = FACILITIES.filter((f) => f.imageSrc).slice(0, 4);
 
   return (
@@ -158,7 +159,7 @@ export default function HomePage() {
                 {/* Main Hero Photo */}
                 <div className="soft-card-shadow relative overflow-hidden rounded-[2.25rem] border-4 border-white bg-amber-100">
                   <Image
-                    src="/media/WhatsApp Image 2026-12-04 at 11.02.50 AM.jpeg"
+                    src="/images/hero/mount-iq-shapes-day-hero.jpeg"
                     alt="Educator guiding uniformed Mount IQ Pre-School children with Montessori shapes and abacus in Selaiyur"
                     width={1080}
                     height={1080}
@@ -197,7 +198,7 @@ export default function HomePage() {
                 <div className="mt-4 flex items-center gap-3 rounded-3xl border border-pink-200 bg-white/95 p-3 shadow-lg sm:absolute sm:-bottom-5 sm:-right-3 sm:mt-0 sm:max-w-[270px]">
                   <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl">
                     <Image
-                      src="/media/WhatsApp Image 2026-12-04 at 11.02.52 AM (2).jpeg"
+                      src="/images/classrooms/colour-cup-sorting-table.jpeg"
                       alt="Colour sorting activity at Mount IQ"
                       fill
                       sizes="56px"
@@ -256,7 +257,7 @@ export default function HomePage() {
           <Reveal className="lg:col-span-6">
             <div className="relative overflow-hidden rounded-[2rem] border-4 border-amber-100 bg-white shadow-xl">
               <Image
-                src="/media/WhatsApp Image 2026-12-04 at 11.02.51 AM (1).jpeg"
+                src="/images/school/mount-iq-onam-welcome-banner.jpeg"
                 alt="Children celebrating Onam in front of the Mount IQ International Pre-School banner"
                 width={1080}
                 height={1080}
@@ -319,6 +320,9 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
+
+      {/* 5B. DAILY TIMETABLE — TOP PRIORITY */}
+      <TimetableSection />
 
       {/* 6. OUR LEARNING PHILOSOPHY */}
       <section className="dot-pattern relative bg-sky-50/60 py-16 sm:py-20">
@@ -533,42 +537,19 @@ export default function HomePage() {
       </section>
 
       {/* 10. ACTIVITIES & EVENTS GALLERY */}
-      <section className="bg-amber-50/50 py-16 sm:py-20">
+      <section id="gallery" className="bg-amber-50/50 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
               accent="yellow"
-              eyebrow="Activities & Celebrations"
+              eyebrow="School & Activities Gallery"
               title="Moments of Joy, Creativity & Achievement"
-              subtitle="Authentic moments from Shapes Day, Yellow Day, Green Day, Onam, Janmashtami, Independence Day, Gandhi Jayanthi, and our 1st Year Annual Celebration."
+              subtitle="Explore our classrooms, kids activities, cultural celebrations, and campus facilities — tap any photo to open the full-screen lightbox."
             />
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {previewGallery.map((item, idx) => (
-              <Reveal key={item.id} delay={idx * 0.06}>
-                <InteractiveCard className="soft-card-shadow overflow-hidden rounded-[1.75rem] border border-amber-200/70 bg-white">
-                  <div className="relative aspect-square w-full overflow-hidden bg-amber-50">
-                    <Image
-                      src={item.src}
-                      alt={item.alt}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <span className="inline-block rounded-full bg-amber-100 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-900">
-                      {item.category}
-                    </span>
-                    <h3 className="mt-2 font-[family-name:var(--font-fredoka)] text-lg font-bold text-indigo-950">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-slate-600">{item.caption}</p>
-                  </div>
-                </InteractiveCard>
-              </Reveal>
-            ))}
+          <div className="mt-10">
+            <PhotoGallery showFilters={true} />
           </div>
 
           <div className="mt-10 text-center">
@@ -576,7 +557,7 @@ export default function HomePage() {
               href="/activities"
               className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 px-7 py-3 text-sm font-extrabold text-indigo-950 shadow-md transition hover:brightness-105"
             >
-              Open Full Photo Gallery &amp; Lightbox
+              View Dedicated Activities Page
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -584,14 +565,14 @@ export default function HomePage() {
       </section>
 
       {/* 11. VIDEO SHOWCASE SECTION */}
-      <section className="py-16 sm:py-20">
+      <section id="videos" className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
               accent="sky"
-              eyebrow="Video Showcase"
-              title="See Mount IQ & Annamalai Academy in Action"
-              subtitle="Watch original classroom and activity clips from our Selaiyur campus — Green Day classroom decor, keyboard practice, and open-terrace Karate training."
+              eyebrow="Video Gallery"
+              title="Little Moments, Wonderful Memories"
+              subtitle="Watch original classroom, Montessori activity, indoor play, drawing, keyboard music, and open-terrace Karate clips from our Selaiyur campus."
             />
           </Reveal>
 
@@ -652,46 +633,59 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 13. ADMISSION CALL-TO-ACTION */}
-      <section className="px-4 py-10 sm:px-6 lg:px-8">
+      {/* 13. ADMISSION CALL-TO-ACTION & AGE CRITERIA */}
+      <section id="admissions" className="px-4 py-10 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-gradient-to-r from-indigo-950 via-purple-900 to-pink-700 px-6 py-12 text-white shadow-2xl sm:px-12 sm:py-16">
+          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-gradient-to-r from-indigo-950 via-purple-900 to-pink-700 px-6 py-10 text-white shadow-2xl sm:px-12 sm:py-14">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full bg-amber-300/20 blur-3xl"
             />
-            <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-              <div className="max-w-2xl">
+            <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-7">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-300 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-indigo-950">
                   <Sparkles className="h-3.5 w-3.5" />
-                  Admissions Open · Selaiyur, Chennai
+                  Admissions Open · 2026–2027 · Selaiyur, Chennai
                 </span>
                 <h2 className="mt-4 font-[family-name:var(--font-fredoka)] text-3xl font-bold leading-tight sm:text-4xl">
                   Ready to Visit Mount IQ International Pre-School?
                 </h2>
                 <p className="mt-3 text-base leading-relaxed text-pink-100">
                   Book a campus tour at No: 69, Eashwari Nagar Extn, Selaiyur,
-                  meet our Montessori teachers, and discover the right batch or
-                  Annamalai Academy class for your child.
+                  meet our Montessori teachers, and review our 2026–2027 Age
+                  Criteria for Play Group, Nursery, LKG &amp; UKG.
                 </p>
+                <div className="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                  <Link
+                    href="/admissions"
+                    className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-amber-300 px-7 py-3.5 text-base font-extrabold text-indigo-950 transition hover:bg-amber-200"
+                  >
+                    Apply / Enquire Online
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <a
+                    href={SCHOOL_INFO.phones[0].whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-base font-extrabold text-white backdrop-blur-sm transition hover:bg-white/20"
+                  >
+                    <MessageCircle className="h-5 w-5" />
+                    WhatsApp Desk
+                  </a>
+                </div>
               </div>
-              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-                <Link
-                  href="/admissions"
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-amber-300 px-7 py-3.5 text-base font-extrabold text-indigo-950 transition hover:bg-amber-200"
-                >
-                  Apply / Enquire Online
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <a
-                  href={SCHOOL_INFO.phones[0].whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-base font-extrabold text-white backdrop-blur-sm transition hover:bg-white/20"
-                >
-                  <MessageCircle className="h-5 w-5" />
-                  WhatsApp Desk
-                </a>
+
+              <div className="lg:col-span-5">
+                <div className="mx-auto max-w-sm overflow-hidden rounded-3xl border-4 border-white/90 bg-white shadow-2xl">
+                  <Image
+                    src={AGE_CRITERIA_MEDIA.src}
+                    alt={AGE_CRITERIA_MEDIA.alt}
+                    width={AGE_CRITERIA_MEDIA.width}
+                    height={AGE_CRITERIA_MEDIA.height}
+                    sizes="(max-width: 1024px) 100vw, 384px"
+                    className="h-auto w-full object-contain"
+                  />
+                </div>
               </div>
             </div>
           </div>

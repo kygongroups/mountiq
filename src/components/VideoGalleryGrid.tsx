@@ -2,14 +2,14 @@
 
 import { useState, useRef } from "react";
 import Image from "next/image";
-import { Play, Pause, Volume2, VolumeX, Film } from "lucide-react";
+import { Play, Pause, Volume2, VolumeX, Film, Maximize2 } from "lucide-react";
 import { VIDEO_SHOWCASE, type VideoMediaItem } from "@/data/media";
 
 function VideoCard({ video }: { video: VideoMediaItem }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [hasStarted, setHasStarted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
 
   const togglePlay = async () => {
     const el = videoRef.current;
@@ -17,6 +17,7 @@ function VideoCard({ video }: { video: VideoMediaItem }) {
 
     if (!hasStarted) {
       setHasStarted(true);
+      el.muted = isMuted;
     }
 
     if (el.paused) {
@@ -24,7 +25,6 @@ function VideoCard({ video }: { video: VideoMediaItem }) {
         await el.play();
         setIsPlaying(true);
       } catch {
-        // Fallback if browser blocks unmuted autoplay
         el.muted = true;
         setIsMuted(true);
         await el.play().catch(() => undefined);
@@ -41,6 +41,14 @@ function VideoCard({ video }: { video: VideoMediaItem }) {
     if (!el) return;
     el.muted = !el.muted;
     setIsMuted(el.muted);
+  };
+
+  const openFullscreen = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (el.requestFullscreen) {
+      el.requestFullscreen().catch(() => undefined);
+    }
   };
 
   return (
@@ -60,6 +68,7 @@ function VideoCard({ video }: { video: VideoMediaItem }) {
           ref={videoRef}
           src={`${video.src}#t=0.5`}
           preload="metadata"
+          muted={isMuted}
           playsInline
           controls={hasStarted}
           onPlay={() => {
@@ -84,24 +93,25 @@ function VideoCard({ video }: { video: VideoMediaItem }) {
               <Play className="ml-1 h-7 w-7 fill-pink-600" />
             </span>
             <span className="rounded-full bg-indigo-950/80 px-3.5 py-1 text-xs font-extrabold text-white backdrop-blur-sm">
-              Watch Video
+              Watch Video · {video.duration}
             </span>
           </button>
         )}
 
-        {/* Quick Top Badge & Custom Controls */}
+        {/* Category Badge */}
         <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-[11px] font-extrabold text-indigo-950 shadow-sm">
           <Film className="h-3.5 w-3.5 text-pink-600" />
           <span>{video.category}</span>
         </div>
 
+        {/* Custom Playback Controls */}
         {hasStarted && (
-          <div className="absolute top-3 right-3 flex items-center gap-2">
+          <div className="absolute top-3 right-3 flex items-center gap-1.5">
             <button
               type="button"
               onClick={togglePlay}
               aria-label={isPlaying ? "Pause video" : "Play video"}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-indigo-950 shadow-md hover:bg-white"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-indigo-950 shadow-md hover:bg-white"
             >
               {isPlaying ? (
                 <Pause className="h-4 w-4" />
@@ -113,7 +123,7 @@ function VideoCard({ video }: { video: VideoMediaItem }) {
               type="button"
               onClick={toggleMute}
               aria-label={isMuted ? "Unmute video" : "Mute video"}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-indigo-950 shadow-md hover:bg-white"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-indigo-950 shadow-md hover:bg-white"
             >
               {isMuted ? (
                 <VolumeX className="h-4 w-4" />
@@ -121,14 +131,27 @@ function VideoCard({ video }: { video: VideoMediaItem }) {
                 <Volume2 className="h-4 w-4" />
               )}
             </button>
+            <button
+              type="button"
+              onClick={openFullscreen}
+              aria-label="Fullscreen video"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-indigo-950 shadow-md hover:bg-white"
+            >
+              <Maximize2 className="h-4 w-4" />
+            </button>
           </div>
         )}
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <span className="text-xs font-extrabold uppercase tracking-wider text-sky-700">
-          {video.durationHint}
-        </span>
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-sky-700">
+            {video.category}
+          </span>
+          <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-extrabold text-sky-900">
+            {video.duration}
+          </span>
+        </div>
         <h3 className="mt-1.5 font-[family-name:var(--font-fredoka)] text-xl font-bold text-indigo-950">
           {video.title}
         </h3>
@@ -140,10 +163,11 @@ function VideoCard({ video }: { video: VideoMediaItem }) {
   );
 }
 
-export function VideoGalleryGrid() {
+export function VideoGalleryGrid({ limit }: { limit?: number }) {
+  const items = limit ? VIDEO_SHOWCASE.slice(0, limit) : VIDEO_SHOWCASE;
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {VIDEO_SHOWCASE.map((video) => (
+      {items.map((video) => (
         <VideoCard key={video.id} video={video} />
       ))}
     </div>

@@ -109,7 +109,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-2 gap-4">
               <div className="soft-card-shadow overflow-hidden rounded-3xl border-2 border-amber-100 bg-white">
                 <Image
-                  src="/media/WhatsApp Image 2026-12-04 at 11.02.48 AM.jpeg"
+                  src="/images/celebrations/gandhi-jayanthi-charkha-tribute.jpeg"
                   alt="Uniformed Mount IQ students during Gandhi Jayanthi tribute with handmade charkha"
                   width={700}
                   height={700}
@@ -118,7 +118,7 @@ export default function AboutPage() {
               </div>
               <div className="soft-card-shadow mt-6 overflow-hidden rounded-3xl border-2 border-sky-100 bg-white">
                 <Image
-                  src="/media/WhatsApp Image 2026-12-04 at 11.02.51 AM (2).jpeg"
+                  src="/images/activities/onam-marigold-petal-sorting.jpeg"
                   alt="Children sitting together sorting marigold petals in the Montessori classroom"
                   width={700}
                   height={900}
@@ -127,7 +127,7 @@ export default function AboutPage() {
               </div>
               <div className="soft-card-shadow col-span-2 overflow-hidden rounded-3xl border-2 border-emerald-100 bg-white">
                 <Image
-                  src="/media/WhatsApp Image 2026-12-04 at 11.06.07 AM (2).jpeg"
+                  src="/images/events/first-year-annual-celebration-awards.jpeg"
                   alt="Mount IQ International Pre-School and Annamalai Academy 1st Year Annual Celebration"
                   width={1200}
                   height={700}

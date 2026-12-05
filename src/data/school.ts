@@ -151,7 +151,7 @@ export const PROGRAMS: ProgramItem[] = [
     title: "Mount IQ Montessori Pre-School",
     category: "Preschool",
     badge: "Montessori Method",
-    ageOrLevel: "Early Years · Batch placement during campus counselling",
+    ageOrLevel: "Play Group (2–3 yrs) · Nursery (3–4 yrs) · LKG (4–5 yrs) · UKG (5–6 yrs)",
     description:
       "Our core early-childhood Montessori programme blends tactile learning materials, phonics readiness, Tamil & English familiarity, number & shape discovery, and joyful theme celebrations.",
     highlights: [
@@ -161,7 +161,7 @@ export const PROGRAMS: ProgramItem[] = [
       "Cultural celebrations & creative craft days",
     ],
     accent: "yellow",
-    imageSrc: "/media/WhatsApp Image 2026-12-04 at 11.02.50 AM.jpeg",
+    imageSrc: "/images/hero/mount-iq-shapes-day-hero.jpeg",
     imageAlt:
       "Teacher guiding two uniformed Mount IQ Pre-School students with abacus and shape learning objects on Shapes Day",
   },
@@ -180,7 +180,7 @@ export const PROGRAMS: ProgramItem[] = [
       "Hindi (School, Hindi Sabha Exam, Spoken Hindi) & Chess",
     ],
     accent: "sky",
-    imageSrc: "/media/WhatsApp Image 2026-12-04 at 11.06.07 AM.jpeg",
+    imageSrc: "/images/school/annamalai-academy-classes-flyer.jpeg",
     imageAlt:
       "Official Mount IQ International Pre-School and Annamalai Academy Classes programme flyer",
   },
@@ -199,7 +199,7 @@ export const PROGRAMS: ProgramItem[] = [
       "Yoga & Open-Terrace Karate Training",
     ],
     accent: "mint",
-    imageSrc: "/media/WhatsApp Image 2026-12-04 at 11.06.08 AM.jpeg",
+    imageSrc: "/images/events/drawing-first-prize-winners.jpeg",
     imageAlt:
       "Students holding Drawing 1st Prize trophies, medals, and achievement certificates with teachers",
   },
@@ -218,7 +218,7 @@ export const PROGRAMS: ProgramItem[] = [
       "Focused attention in small batches",
     ],
     accent: "orange",
-    imageSrc: "/media/WhatsApp Image 2026-12-04 at 11.02.52 AM (2).jpeg",
+    imageSrc: "/images/classrooms/colour-cup-sorting-table.jpeg",
     imageAlt:
       "Three young learners engaged in a colourful sorting and focus activity at a classroom table",
   },
@@ -237,7 +237,7 @@ export const PROGRAMS: ProgramItem[] = [
       "Phonics Teacher Training",
     ],
     accent: "pink",
-    imageSrc: "/media/WhatsApp Image 2026-12-04 at 11.06.07 AM (2).jpeg",
+    imageSrc: "/images/events/first-year-annual-celebration-awards.jpeg",
     imageAlt:
       "Teachers and students celebrating the 1st Year Annual Celebration with certificates and awards",
   },
@@ -280,7 +280,7 @@ export const FACILITIES: FacilityItem[] = [
       "Treehouse growth height chart & butterfly wall art",
     ],
     accent: "sky",
-    imageSrc: "/media/WhatsApp Image 2026-12-04 at 11.02.51 AM.jpeg",
+    imageSrc: "/images/facilities/cctv-monitored-onam-classroom.jpeg",
     imageAlt:
       "Classroom interior during Onam celebration showing CCTV camera, height chart, and welcoming decor",
   },
@@ -297,7 +297,7 @@ export const FACILITIES: FacilityItem[] = [
       "Rounded edges for little explorers",
     ],
     accent: "yellow",
-    imageSrc: "/media/WhatsApp Image 2026-12-04 at 11.02.53 AM.jpeg",
+    imageSrc: "/images/facilities/yellow-day-child-sized-chairs.jpeg",
     imageAlt:
       "Children seated on child-sized yellow chairs beside yellow indoor ride-on rockers during Yellow Day",
   },
@@ -314,7 +314,7 @@ export const FACILITIES: FacilityItem[] = [
       "Small-group guided table sessions",
     ],
     accent: "orange",
-    imageSrc: "/media/WhatsApp Image 2026-12-04 at 11.02.52 AM (2).jpeg",
+    imageSrc: "/images/classrooms/colour-cup-sorting-table.jpeg",
     imageAlt:
       "Children practicing colour and cup sorting at a red classroom table",
   },
@@ -331,7 +331,7 @@ export const FACILITIES: FacilityItem[] = [
       "Part of Annamalai Academy music stream",
     ],
     accent: "pink",
-    videoSrc: "/media/WhatsApp Video 2026-12-04 at 11.06.46 AM.mp4",
+    videoSrc: "/videos/activities/keyboard-music-practice.mp4",
   },
   {
     id: "terrace-activity-space",
@@ -346,7 +346,7 @@ export const FACILITIES: FacilityItem[] = [
       "Fresh-air morning and evening activity zone",
     ],
     accent: "mint",
-    videoSrc: "/media/WhatsApp Video 2026-12-04 at 11.06.47 AM.mp4",
+    videoSrc: "/videos/activities/open-terrace-karate-training.mp4",
   },
   {
     id: "awards-celebration-hall",
@@ -361,7 +361,7 @@ export const FACILITIES: FacilityItem[] = [
       "Warm community gathering space for families",
     ],
     accent: "yellow",
-    imageSrc: "/media/WhatsApp Image 2026-12-04 at 11.06.07 AM (2).jpeg",
+    imageSrc: "/images/events/first-year-annual-celebration-awards.jpeg",
     imageAlt:
       "1st Year Annual Celebration stage with students holding trophies, medals, and certificates",
   },
