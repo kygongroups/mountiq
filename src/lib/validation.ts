@@ -1,7 +1,9 @@
 import { z } from "zod";
 
 export const ADMISSION_PROGRAMS = [
-  "Mount IQ Montessori Pre-School",
+  "Mount IQ Montessori Pre-School (Play Group / Nursery / LKG / UKG)",
+  "Day Care (Mon–Sat · 9:00 AM to 7:00 PM · Flexible Timing)",
+  "School Bus Transportation Enquiry",
   "Annamalai Academy · Karate (Separate Batches for Kids & Adults)",
   "Annamalai Academy · Silambam (Separate Batches for Kids & Adults)",
   "Annamalai Academy · Yoga (Separate Batches for Kids & Adults)",

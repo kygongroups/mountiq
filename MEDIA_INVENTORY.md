@@ -21,6 +21,7 @@ All original source files in `new images/` and the workspace root remain complet
 | `school/mount-iq-onam-welcome-banner.jpeg` | 1530x1530 | `WhatsApp Image 2026-12-04 at 11.02.51 AM (1).jpeg` | Onam gathering under Mount IQ banner — Welcome Section & Gallery |
 | `school/annamalai-academy-classes-flyer.jpeg` | 864x1080 | `WhatsApp Image 2026-12-04 at 11.06.07 AM.jpeg` | Official Annamalai Academy Classes flyer — Programs |
 | `school/annamalai-academy-martial-arts-tuition-poster.jpg` | 1080x1126 | Uploaded poster (`Karate, Silambam, Yoga & Early Morning Tuition`) | Homepage & Programs (`AcademySpecialBatches`) |
+| `school/mount-iq-admissions-open-poster.jpg` | 785x1170 | Uploaded poster (`Admissions Open · Play Group, Nursery, LKG, UKG, Day Care & Transport`) | Homepage (`AdmissionsHighlightSection`) |
 | `classrooms/shapes-man-craft-students.jpeg` | 1530x1530 | `WhatsApp Image 2026-12-04 at 11.02.49 AM.jpeg` | Shapes Man craft worksheets — Gallery (`Classroom & Learning`) |
 | `classrooms/colour-cup-sorting-table.jpeg` | 1530x1530 | `WhatsApp Image 2026-12-04 at 11.02.52 AM (2).jpeg` | Colour & cup sorting activity — Hero Card, Programs, Gallery |
 | `facilities/cctv-monitored-onam-classroom.jpeg` | 1362x1489 | `WhatsApp Image 2026-12-04 at 11.02.51 AM.jpeg` | Classroom with visible CCTV & Onam pookalam — Facilities & Gallery |

@@ -284,6 +284,95 @@ export const ANNAMALAI_POSTER_MEDIA = {
   height: 1126,
 } as const;
 
+export const ADMISSIONS_OPEN_POSTER = {
+  src: "/images/school/mount-iq-admissions-open-poster.jpg",
+  alt: "Mount IQ International Pre School Admissions Open for Play Group, Nursery, LKG, UKG, and Day Care with School Bus Transport Available in Selaiyur",
+  width: 785,
+  height: 1170,
+} as const;
+
+export const EARLY_YEARS_STREAMS = [
+  {
+    name: "Play Group",
+    age: "2 to 3 years",
+    detail: "Gentle sensory play, social bonding & joyful first steps",
+    accent: "yellow" as const,
+  },
+  {
+    name: "Nursery",
+    age: "3 to 4 years",
+    detail: "Phonics readiness, colours, shapes & hands-on Montessori",
+    accent: "pink" as const,
+  },
+  {
+    name: "LKG",
+    age: "4 to 5 years",
+    detail: "Early literacy, numeracy, Tamil & English foundations",
+    accent: "sky" as const,
+  },
+  {
+    name: "UKG",
+    age: "5 to 6 years",
+    detail: "Primary-school readiness, reading fluency & creative projects",
+    accent: "mint" as const,
+  },
+  {
+    name: "Day Care",
+    age: "Mon–Sat · 9 AM – 7 PM",
+    detail: "Flexible drop-off & pick-up timings in a safe, caring space",
+    accent: "orange" as const,
+  },
+];
+
+export const DAY_CARE_INFO = {
+  title: "Safe & Nurturing Day Care",
+  operatingDays: "Monday to Saturday",
+  operatingHours: "9:00 AM to 7:00 PM",
+  badge: "Flexible Timing Available!",
+  description:
+    "Parents can choose their preferred drop-off and pick-up timings within the 9 AM to 7 PM operating window, based on their convenience.",
+} as const;
+
+export const TRANSPORT_INFO = {
+  title: "School Transportation Available",
+  subtitle: "School bus facility available for families in and around Selaiyur",
+  description:
+    "Safe, convenient school bus facility is available. Contact the school for route and availability information.",
+} as const;
+
+export const LEARNING_METHODOLOGY_PILLARS = [
+  {
+    title: "Montessori Method of Education",
+    description:
+      "Hands-on, child-paced tactile exploration that builds real conceptual clarity and independence.",
+    accent: "yellow" as const,
+  },
+  {
+    title: "Activity-Based Learning",
+    description:
+      "Interactive sorting, counting, rhymes, and concept days that turn every lesson into joyful discovery.",
+    accent: "sky" as const,
+  },
+  {
+    title: "Creative Activities",
+    description:
+      "Drawing, craft, handprint painting, music, and theme-day dress-up that spark imagination.",
+    accent: "pink" as const,
+  },
+  {
+    title: "Fun-Filled Environment",
+    description:
+      "Bright, CCTV-monitored classrooms, indoor play rockers, and caring teachers who make every day welcoming.",
+    accent: "orange" as const,
+  },
+  {
+    title: "Holistic Development",
+    description:
+      "Balanced physical, emotional, cultural, and social growth — from Yoga and Karate to festivals and awards.",
+    accent: "mint" as const,
+  },
+];
+
 export const SPECIAL_ACADEMY_BATCHES: SpecialBatchItem[] = [
   {
     id: "karate-batch",

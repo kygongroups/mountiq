@@ -40,6 +40,11 @@ import {
 } from "@/components/MotionPrimitives";
 import { TimetableSection } from "@/components/TimetableSection";
 import { AcademySpecialBatches } from "@/components/AcademySpecialBatches";
+import {
+  AdmissionsHighlightSection,
+  DayCareAndTransportSection,
+  LearningMethodologySection,
+} from "@/components/AdmissionsDayCareTransport";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { VideoGalleryGrid } from "@/components/VideoGalleryGrid";
 
@@ -324,6 +329,15 @@ export default function HomePage() {
 
       {/* 5B. DAILY TIMETABLE — TOP PRIORITY */}
       <TimetableSection />
+
+      {/* 5C. ADMISSIONS OPEN (PLAY GROUP, NURSERY, LKG, UKG, DAY CARE) */}
+      <AdmissionsHighlightSection />
+
+      {/* 5D. DAY CARE (9 AM–7 PM MON–SAT) & SCHOOL BUS TRANSPORTATION */}
+      <DayCareAndTransportSection />
+
+      {/* 5E. LEARNING METHODOLOGY (5 CORE PILLARS) */}
+      <LearningMethodologySection />
 
       {/* 6. OUR LEARNING PHILOSOPHY */}
       <section className="dot-pattern relative bg-sky-50/60 py-16 sm:py-20">
