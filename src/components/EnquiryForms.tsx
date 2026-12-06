@@ -10,6 +10,7 @@ import {
   Loader2,
   MessageCircle,
   Phone,
+  Mail,
 } from "lucide-react";
 import {
   ADMISSION_PROGRAMS,
@@ -24,6 +25,7 @@ interface SubmitStatus {
   kind: "success" | "unconfigured" | "error";
   message: string;
   whatsappText?: string;
+  mailSubject?: string;
 }
 
 const INPUT_CLASS =
@@ -52,6 +54,10 @@ function StatusBanner({ status }: { status: SubmitStatus | null }) {
   const whatsappUrl = status.whatsappText
     ? `https://wa.me/919790909715?text=${encodeURIComponent(status.whatsappText)}`
     : SCHOOL_INFO.phones[0].whatsappHref;
+  const targetEmail = SCHOOL_INFO.email || "kasthuriannamalai43631@gmail.com";
+  const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(
+    status.mailSubject || "Mount IQ International Pre-School Enquiry"
+  )}&body=${encodeURIComponent(status.whatsappText || "")}`;
 
   return (
     <div
@@ -63,11 +69,18 @@ function StatusBanner({ status }: { status: SubmitStatus | null }) {
         <div className="flex-1">
           <p className="font-extrabold">
             {status.kind === "unconfigured"
-              ? "Online Submission Requires Server Configuration"
+              ? "Send Directly via Email or WhatsApp"
               : "Could Not Submit Enquiry"}
           </p>
           <p className="mt-1 leading-relaxed">{status.message}</p>
           <div className="mt-3 flex flex-wrap gap-2.5">
+            <a
+              href={mailtoUrl}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-indigo-950 px-4 py-2 text-xs font-extrabold text-white transition hover:bg-indigo-900"
+            >
+              <Mail className="h-4 w-4" />
+              Send to {targetEmail}
+            </a>
             <a
               href={whatsappUrl}
               target="_blank"
@@ -75,7 +88,7 @@ function StatusBanner({ status }: { status: SubmitStatus | null }) {
               className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-xs font-extrabold text-white transition hover:bg-emerald-700"
             >
               <MessageCircle className="h-4 w-4" />
-              Send These Details on WhatsApp
+              Send on WhatsApp
             </a>
             <a
               href={SCHOOL_INFO.phones[0].href}
@@ -152,6 +165,7 @@ export function AdmissionEnquiryForm() {
           kind: "unconfigured",
           message: data.message,
           whatsappText: whatsappSummary,
+          mailSubject: `Admission Enquiry: ${values.childName}`,
         });
         return;
       }
@@ -160,15 +174,17 @@ export function AdmissionEnquiryForm() {
         kind: "error",
         message:
           data.message ||
-          "We could not complete your submission right now. Please try WhatsApp or call us directly.",
+          "We could not complete your submission right now. Please try Email, WhatsApp or call us directly.",
         whatsappText: whatsappSummary,
+        mailSubject: `Admission Enquiry: ${values.childName}`,
       });
     } catch {
       setStatus({
         kind: "error",
         message:
-          "Network error while contacting the server. You can send your validated details directly via WhatsApp or call us.",
+          "Network error while contacting the server. You can send your validated details directly via Email, WhatsApp or call us.",
         whatsappText: whatsappSummary,
+        mailSubject: `Admission Enquiry: ${values.childName}`,
       });
     }
   };
@@ -420,6 +436,7 @@ export function ContactEnquiryForm() {
           kind: "unconfigured",
           message: data.message,
           whatsappText: whatsappSummary,
+          mailSubject: `Website Contact: ${values.subject}`,
         });
         return;
       }
@@ -428,15 +445,17 @@ export function ContactEnquiryForm() {
         kind: "error",
         message:
           data.message ||
-          "Could not send your message online. Please use WhatsApp or call us directly.",
+          "Could not send your message online. Please use Email, WhatsApp or call us directly.",
         whatsappText: whatsappSummary,
+        mailSubject: `Website Contact: ${values.subject}`,
       });
     } catch {
       setStatus({
         kind: "error",
         message:
-          "Network error while sending your message. Please use WhatsApp or call +91 97909 09715.",
+          "Network error while sending your message. Please use Email, WhatsApp or call +91 97909 09715.",
         whatsappText: whatsappSummary,
+        mailSubject: `Website Contact: ${values.subject}`,
       });
     }
   };

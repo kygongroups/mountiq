@@ -63,7 +63,7 @@ export const SCHOOL_INFO = {
         "https://wa.me/919884922105?text=Hello%20Mount%20IQ%20International%20Pre-School%2C%20I%20would%20like%20to%20enquire%20about%20admissions.",
     },
   ] satisfies PhoneContact[],
-  email: process.env.NEXT_PUBLIC_SCHOOL_EMAIL || null,
+  email: process.env.NEXT_PUBLIC_SCHOOL_EMAIL || "kasthuriannamalai43631@gmail.com",
   announcement:
     "Admissions Open · Montessori Pre-School & Annamalai Academy Classes in Selaiyur, Chennai · Call +91 97909 09715",
 } as const;

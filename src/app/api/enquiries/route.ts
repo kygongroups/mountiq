@@ -40,7 +40,8 @@ export async function POST(request: Request) {
     const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL?.trim();
     const webhookSecret = process.env.ENQUIRY_WEBHOOK_SECRET?.trim();
     const resendApiKey = process.env.RESEND_API_KEY?.trim();
-    const resendTo = process.env.ENQUIRY_TO_EMAIL?.trim();
+    const resendTo =
+      process.env.ENQUIRY_TO_EMAIL?.trim() || "kasthuriannamalai43631@gmail.com";
     const resendFrom =
       process.env.ENQUIRY_FROM_EMAIL?.trim() ||
       "Mount IQ Website <onboarding@resend.dev>";
@@ -57,7 +58,7 @@ export async function POST(request: Request) {
       const webhookResponse = await fetch(webhookUrl, {
         method: "POST",
         headers,
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, toEmail: resendTo }),
       });
 
       if (!webhookResponse.ok) {
@@ -127,7 +128,7 @@ export async function POST(request: Request) {
         ok: false,
         code: "BACKEND_NOT_CONFIGURED",
         message:
-          "Online form delivery is not configured yet (ENQUIRY_WEBHOOK_URL or RESEND_API_KEY + ENQUIRY_TO_EMAIL missing in environment). Please send your details via WhatsApp or call +91 97909 09715.",
+          "Server email API key (RESEND_API_KEY or ENQUIRY_WEBHOOK_URL) is not set yet. Use the 1-tap Email or WhatsApp buttons below to send your details directly to kasthuriannamalai43631@gmail.com.",
       },
       { status: 503 }
     );
