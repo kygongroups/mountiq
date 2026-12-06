@@ -128,7 +128,7 @@ export async function POST(request: Request) {
         ok: false,
         code: "BACKEND_NOT_CONFIGURED",
         message:
-          "Server email API key (RESEND_API_KEY or ENQUIRY_WEBHOOK_URL) is not set yet. Use the 1-tap Email or WhatsApp buttons below to send your details directly to kasthuriannamalai43631@gmail.com.",
+          "Your details are ready! Choose Email or WhatsApp below to send your enquiry directly to Mount IQ International Pre-School.",
       },
       { status: 503 }
     );

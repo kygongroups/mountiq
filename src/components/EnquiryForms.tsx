@@ -59,6 +59,53 @@ function StatusBanner({ status }: { status: SubmitStatus | null }) {
     status.mailSubject || "Mount IQ International Pre-School Enquiry"
   )}&body=${encodeURIComponent(status.whatsappText || "")}`;
 
+  if (status.kind === "unconfigured") {
+    return (
+      <div
+        role="status"
+        className="mt-5 rounded-2xl border border-sky-200 bg-sky-50/80 p-5 text-sm text-indigo-950"
+      >
+        <div className="flex items-start gap-3">
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+          <div className="flex-1">
+            <p className="font-extrabold text-base">
+              Choose Email or WhatsApp to Send
+            </p>
+            <p className="mt-1 leading-relaxed text-slate-700">
+              Your details are ready. Tap Email or WhatsApp below to send your
+              enquiry directly to our admissions team.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              <a
+                href={mailtoUrl}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-indigo-950 px-5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-indigo-900"
+              >
+                <Mail className="h-4 w-4" />
+                Send via Email
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-emerald-700"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Send on WhatsApp
+              </a>
+              <a
+                href={SCHOOL_INFO.phones[0].href}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-sky-200 bg-white px-4 py-2.5 text-xs font-extrabold text-indigo-950 transition hover:bg-sky-100"
+              >
+                <Phone className="h-4 w-4" />
+                Call {SCHOOL_INFO.phones[0].display}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       role="alert"
@@ -67,11 +114,7 @@ function StatusBanner({ status }: { status: SubmitStatus | null }) {
       <div className="flex items-start gap-3">
         <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
         <div className="flex-1">
-          <p className="font-extrabold">
-            {status.kind === "unconfigured"
-              ? "Send Directly via Email or WhatsApp"
-              : "Could Not Submit Enquiry"}
-          </p>
+          <p className="font-extrabold">Could Not Submit Enquiry</p>
           <p className="mt-1 leading-relaxed">{status.message}</p>
           <div className="mt-3 flex flex-wrap gap-2.5">
             <a
@@ -79,7 +122,7 @@ function StatusBanner({ status }: { status: SubmitStatus | null }) {
               className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-indigo-950 px-4 py-2 text-xs font-extrabold text-white transition hover:bg-indigo-900"
             >
               <Mail className="h-4 w-4" />
-              Send to {targetEmail}
+              Send via Email
             </a>
             <a
               href={whatsappUrl}
