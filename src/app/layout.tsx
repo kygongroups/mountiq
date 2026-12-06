@@ -36,6 +36,9 @@ export const metadata: Metadata = {
     "Annamalai Academy Classes Selaiyur",
     "Abacus Phonics Karate Dance Selaiyur",
   ],
+  verification: {
+    google: "tmdmmug2wDJ73m3D8MsxbemglYVEvvqIehpIlFEPtOE",
+  },
   openGraph: {
     title: "Mount IQ International Pre-School · Selaiyur, Chennai",
     description:
