@@ -2,8 +2,12 @@ import { z } from "zod";
 
 export const ADMISSION_PROGRAMS = [
   "Mount IQ Montessori Pre-School",
+  "Annamalai Academy · Karate (Separate Batches for Kids & Adults)",
+  "Annamalai Academy · Silambam (Separate Batches for Kids & Adults)",
+  "Annamalai Academy · Yoga (Separate Batches for Kids & Adults)",
+  "Early Morning Subject Tuition (5th to 12th · All / Individual Subjects)",
   "Annamalai Academy · Abacus / Vedic Maths / Phonics",
-  "Annamalai Academy · Arts, Dance, Music, Yoga & Karate",
+  "Annamalai Academy · Arts, Dance & Music",
   "Subject Tuition (LKG to 12th)",
   "Teacher Training Course (Montessori / Abacus / Vedic Maths / Phonics)",
 ] as const;

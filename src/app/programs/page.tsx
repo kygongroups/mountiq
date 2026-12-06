@@ -13,6 +13,7 @@ import {
   SectionHeading,
 } from "@/components/ThemeHelpers";
 import { Reveal, InteractiveCard } from "@/components/MotionPrimitives";
+import { AcademySpecialBatches } from "@/components/AcademySpecialBatches";
 
 export const metadata: Metadata = {
   title: "Programs & Academy Classes",
@@ -94,6 +95,9 @@ export default function ProgramsPage() {
           </div>
         </div>
       </section>
+
+      {/* Separate Karate, Silambam, Yoga (Kids & Adults) & Early Morning Tuition */}
+      <AcademySpecialBatches />
 
       {/* Complete Verified Annamalai Academy Classes Matrix */}
       <section className="bg-sky-50/70 py-14 sm:py-20">

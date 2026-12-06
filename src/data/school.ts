@@ -264,6 +264,83 @@ export const ACADEMY_CLASS_TAGS = [
   "Reading & Writing",
   "Yoga",
   "Karate",
+  "Silambam",
+];
+
+export interface SpecialBatchItem {
+  id: string;
+  title: string;
+  categoryBadge: string;
+  audience: string;
+  description: string;
+  highlights: string[];
+  accent: "yellow" | "sky" | "mint" | "orange" | "pink";
+}
+
+export const ANNAMALAI_POSTER_MEDIA = {
+  src: "/images/school/annamalai-academy-martial-arts-tuition-poster.jpg",
+  alt: "Mount IQ International Pre School and Annamalai Academy — Karate, Silambam, Yoga (Separate Batches for Kids & Adults) and Early Morning Subject Tuition (5th to 12th Standard, All & Individual Subjects) in Selaiyur, Chennai",
+  width: 1080,
+  height: 1126,
+} as const;
+
+export const SPECIAL_ACADEMY_BATCHES: SpecialBatchItem[] = [
+  {
+    id: "karate-batch",
+    title: "Karate",
+    categoryBadge: "Martial Arts · Karate",
+    audience: "Separate Batches for Kids & Adults",
+    description:
+      "Structured Karate training focusing on self-defence, discipline, agility, and confidence in separate age-appropriate batches for kids and adults.",
+    highlights: [
+      "Separate batches for Kids & Adults",
+      "Self-defence, balance & focus",
+      "Spacious open-terrace training",
+    ],
+    accent: "sky",
+  },
+  {
+    id: "silambam-batch",
+    title: "Silambam",
+    categoryBadge: "Traditional Martial Art · Silambam",
+    audience: "Separate Batches for Kids & Adults",
+    description:
+      "Traditional Tamil martial art training that builds footwork, wrist flexibility, stamina, and cultural pride with dedicated batches for kids and adults.",
+    highlights: [
+      "Separate batches for Kids & Adults",
+      "Traditional staff techniques & footwork",
+      "Improves stamina, posture & reflexes",
+    ],
+    accent: "yellow",
+  },
+  {
+    id: "yoga-batch",
+    title: "Yoga",
+    categoryBadge: "Mind & Wellness · Yoga",
+    audience: "Separate Batches for Kids & Adults",
+    description:
+      "Guided Yoga sessions promoting flexibility, breath control, concentration, and holistic well-being in separate batches for children and adults.",
+    highlights: [
+      "Separate batches for Kids & Adults",
+      "Asanas, breathing & mindfulness",
+      "Supports strength & calm focus",
+    ],
+    accent: "mint",
+  },
+  {
+    id: "early-morning-tuition",
+    title: "Early Morning Subject Tuition",
+    categoryBadge: "Academic Tuition · 5th to 12th Std",
+    audience: "5th to 12th Standard · All & Individual Subjects",
+    description:
+      "Dedicated early morning academic coaching for 5th to 12th Standard students, with both all-subjects packages and individual subject support available.",
+    highlights: [
+      "5th to 12th Standard school syllabus",
+      "All Subjects & Individual Subject available",
+      "Focused early morning batches",
+    ],
+    accent: "orange",
+  },
 ];
 
 export const FACILITIES: FacilityItem[] = [

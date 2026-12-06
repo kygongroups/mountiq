@@ -39,6 +39,7 @@ import {
   InteractiveCard,
 } from "@/components/MotionPrimitives";
 import { TimetableSection } from "@/components/TimetableSection";
+import { AcademySpecialBatches } from "@/components/AcademySpecialBatches";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { VideoGalleryGrid } from "@/components/VideoGalleryGrid";
 
@@ -434,6 +435,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 7B. KARATE, SILAMBAM, YOGA & EARLY MORNING TUITION */}
+      <AcademySpecialBatches />
 
       {/* 8. WHY PARENTS CHOOSE US */}
       <section className="bg-gradient-to-b from-pink-50/60 via-amber-50/40 to-[#FFFDF7] py-16 sm:py-20">
