@@ -147,8 +147,17 @@ export function Footer() {
             © {new Date().getFullYear()} {SCHOOL_INFO.name}, Selaiyur, Chennai.
             All rights reserved.
           </p>
-          <p className="inline-flex items-center gap-1 text-slate-600">
-            Crafted with <Heart className="h-3.5 w-3.5 fill-pink-500 text-pink-500" /> for little learners
+          <p className="inline-flex flex-wrap items-center justify-center gap-1 text-slate-600">
+            Crafted with{" "}
+            <Heart className="h-3.5 w-3.5 fill-pink-500 text-pink-500" /> by{" "}
+            <a
+              href="https://kygongroups.me"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-extrabold text-indigo-950 underline decoration-pink-400/70 underline-offset-2 transition hover:text-pink-600"
+            >
+              Kygon Groups
+            </a>
           </p>
         </div>
       </div>
